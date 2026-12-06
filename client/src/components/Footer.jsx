@@ -8,6 +8,7 @@ import { MapPin, Mail, Phone, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { company } from '../data/company';
 import { footerNav } from '../data/navigation';
+import brochurePdf from '../assets/Sabix International Co. Ltd.pdf';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -82,6 +83,18 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+
+            <a
+              href={brochurePdf}
+              download
+              className="inline-flex items-center justify-center mt-6 px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] text-white transition-colors"
+              style={{
+                backgroundColor: 'rgba(255,255,255,0.12)',
+                border: '1px solid rgba(255,255,255,0.22)',
+              }}
+            >
+              {t("Download Company Brochure")}
+            </a>
           </div>
 
           {/* Col 3 — Products */}
@@ -127,10 +140,22 @@ const Footer = () => {
                     </a>
                   )}
                   {loc.address && (
-                    <span className="flex items-start gap-1.5 text-xs text-white/35 mt-0.5">
-                      <MapPin size={11} strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
-                      {loc.address}
-                    </span>
+                    loc.mapUrl ? (
+                      <a
+                        href={loc.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-start gap-1.5 text-xs text-white/35 hover:text-white/80 transition-colors mt-0.5"
+                      >
+                        <MapPin size={11} strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+                        {loc.address}
+                      </a>
+                    ) : (
+                      <span className="flex items-start gap-1.5 text-xs text-white/35 mt-0.5">
+                        <MapPin size={11} strokeWidth={1.5} className="flex-shrink-0 mt-0.5" />
+                        {loc.address}
+                      </span>
+                    )
                   )}
                 </li>
               ))}

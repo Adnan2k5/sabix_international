@@ -17,7 +17,7 @@ export const company = {
   // ── Sales Team Contact ─────────────────────────────────────
   sales: {
     email: 'sales@sabixinternational.com', // [REPLACE] with actual sales email
-    phone: '+966 11 000 0000',             // [REPLACE] with actual sales phone
+    phone: '+966 11 263 2955',
   },
 
   description:
@@ -28,9 +28,10 @@ export const company = {
     label: 'Headquarters',
     city: 'Riyadh',
     country: 'Saudi Arabia',
-    address: null,                     // [REPLACE] Full address string
-    phone: null,                     // [REPLACE] e.g. '+966 11 XXX XXXX'
+    address: 'Al Marwah 3430, Riyadh 14327, Saudi Arabia (JV68+PP, Al Mashael, Riyadh, Saudi Arabia)',
+    phone: '+966 11 263 2955',
     email: null,                     // [REPLACE] e.g. 'info@sabix.com'
+    mapUrl: 'https://maps.app.goo.gl/59v5AbVFj2BhRqW29?g_st=ic',
     coordinates: { lat: 24.7136, lng: 46.6753 },
   },
 
